@@ -1,13 +1,13 @@
 import { useNavigate } from 'react-router-dom'
 
 const DISPOSITIFS = [
-  { label: 'LMNP',                  slug: '/dispositifs/lmnp' },
-  { label: 'Déficit Foncier',       slug: '/dispositifs/deficit-foncier' },
-  { label: 'Nue-propriété',         slug: '/dispositifs/nue-propriete' },
-  { label: 'Monuments Historiques', slug: '/dispositifs/monuments-historiques' },
-  { label: 'Loi Malraux',           slug: '/dispositifs/loi-malraux' },
-  { label: 'Loi Jeanbrun',          slug: '/dispositifs/loi-jeanbrun' },
-  { label: 'Loi Denormandie',       slug: '/dispositifs/loi-denormandie' },
+  { label: 'LMNP',                  slug: '/lmnp' },
+  { label: 'Déficit Foncier',       slug: '/deficit-foncier' },
+  { label: 'Nue-propriété',         slug: '/nue-propriete' },
+  { label: 'Monuments Historiques', slug: '/monuments-historiques' },
+  { label: 'Loi Malraux',           slug: '/loi-malraux' },
+  { label: 'Loi Jeanbrun',          slug: '/loi-jeanbrun' },
+  { label: 'Loi Denormandie',       slug: '/loi-denormandie' },
 ]
 
 function LinkCard({ label, slug, active }) {
