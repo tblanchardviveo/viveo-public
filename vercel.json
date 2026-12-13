@@ -54,11 +54,11 @@
     },
     {
       "source": "/programmes/:id",
-      "destination": "/_shell.html"
+      "destination": "/_shell"
     },
     {
       "source": "/blog/:slug",
-      "destination": "/_shell.html"
+      "destination": "/_shell"
     }
   ],
   "headers": [
