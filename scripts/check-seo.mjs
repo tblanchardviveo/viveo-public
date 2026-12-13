@@ -59,3 +59,20 @@ test('404.html existe et est en noindex', () => {
 test('la coquille applicative (repli des fiches et articles) n\'a pas de canonique', () => {
   assert.ok(!/rel="canonical"/.test(read('_shell.html')))
 })
+
+test('chaque page contient un JSON-LD valide avec La Gorgue', () => {
+  for (const r of STATIC) {
+    const raw = attr(read(fileFor(r.path)), /<script type="application\/ld\+json">([^<]*)<\/script>/)
+    assert.ok(raw, `JSON-LD absent ${r.path}`)
+    assert.equal(JSON.parse(raw).address.addressLocality, 'La Gorgue', r.path)
+  }
+})
+
+test('image de partage JPEG 1200×630 et favicons présents', () => {
+  const og = readFileSync(new URL('og-image.jpg', DIST))
+  assert.equal(og[0], 0xff); assert.equal(og[1], 0xd8)
+  for (const f of ['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png']) assert.ok(existsSync(new URL(f, DIST)), f)
+  const home = read('index.html')
+  assert.match(home, /<link rel="icon" href="\/favicon\.svg" type="image\/svg\+xml"/)
+  assert.match(home, /<link rel="apple-touch-icon" href="\/apple-touch-icon\.png"/)
+})

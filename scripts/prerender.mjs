@@ -6,6 +6,7 @@ import { loadEnv } from 'vite'
 import { ROUTES } from '../src/seo/routes.js'
 import { metaFor } from '../src/seo/meta.js'
 import { SITE_URL, SITE_NAME } from '../src/seo/site.js'
+import { jsonLd } from '../src/seo/jsonld.js'
 
 const DIST = new URL('../dist/', import.meta.url)
 const template = readFileSync(new URL('index.html', DIST), 'utf8')
@@ -22,6 +23,7 @@ function headFor(m) {
     `<meta property="og:title" content="${esc(m.title)}" />`,
     `<meta property="og:description" content="${esc(m.description)}" />`,
     `<meta property="og:url" content="${m.canonical}" />`,
+    `<script type="application/ld+json">${JSON.stringify(jsonLd()).replace(/</g, '\\u003c')}</script>`,
   ].join('\n    ')
 }
 
