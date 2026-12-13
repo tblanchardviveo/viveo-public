@@ -85,7 +85,7 @@ export default function HeroV3() {
         }}>
           {"27 ans d'expérience côté promoteur."}<br />
           {"Un conseil indépendant, sans exclusivité,"}<br />
-          {"sans conflit d'intérêt."}
+          {"sans frais pour vous."}
         </p>
 
         {/* Pills */}

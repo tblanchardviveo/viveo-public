@@ -55,3 +55,17 @@ test('adresse inconnue : route « Page introuvable » dans l\'application', () =
   assert.match(code('src/App.jsx'), /<Route path="\*" element=\{<NotFound \/>\} \/>/)
   assert.match(code('src/pages/NotFound.jsx'), /Page introuvable/)
 })
+
+test('accroche de l\'accueil : « sans frais pour vous »', () => {
+  const h = code('src/components/home-v3/HeroV3.jsx')
+  assert.match(h, /\{"Un conseil indépendant, sans exclusivité,"\}<br \/>\s*\{"sans frais pour vous\."\}/)
+  assert.doesNotMatch(h, /sans conflit d'intérêt/)
+})
+
+test('bloc de compteurs : 0 € de frais pour vous, rémunération versée par le promoteur', () => {
+  const c = code('src/components/home-v3/ChiffresV3.jsx')
+  assert.match(c, /\{"DE FRAIS POUR VOUS"\}/)
+  assert.match(c, /\{"rémunération versée par le promoteur"\}/)
+  assert.match(c, />0<\/span>\s*<span[^>]*>€<\/span>/)
+  assert.doesNotMatch(c, /INDÉPENDANT|aucune exclusivité promoteur|useCounter\(100/)
+})
