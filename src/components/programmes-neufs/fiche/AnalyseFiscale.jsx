@@ -20,17 +20,14 @@ export default function AnalyseFiscale({ prog, fiscalites, prixMin }) {
   useEffect(() => {
     if (!prog) return
     if (!fiscalites.length) { setLoading(false); return }
-    const key = import.meta.env.VITE_ANTHROPIC_KEY
-    if (!key) { setTexte(FALLBACK); setLoading(false); return }
-    const prixStr = prixMin ? Math.round(prixMin).toLocaleString('fr-FR') + ' €' : 'non communiqué'
-    const prompt = `Programme immobilier neuf "${prog.libelle}" à ${prog.ville} (${prog.zone_fiscale||'zone non précisée'}). Dispositifs fiscaux disponibles : ${fiscalites.join(', ')}. Prix à partir de ${prixStr}. En 150 mots maximum, rédigez une analyse fiscale concise expliquant quel dispositif est le plus adapté pour un investisseur type et pourquoi, avec un exemple chiffré simplifié (loyer, rendement ou économie fiscale). Ton expert et accessible.`
-    fetch('https://api.anthropic.com/v1/messages', {
+    // Appel via la fonction serveur : la clé Anthropic n'est jamais envoyée au navigateur.
+    fetch('/api/analyse-fiscale', {
       method: 'POST',
-      headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json', 'anthropic-dangerous-direct-browser-access': 'true' },
-      body: JSON.stringify({ model: 'claude-sonnet-4-6', max_tokens: 350, messages: [{ role: 'user', content: prompt }] })
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ libelle: prog.libelle, ville: prog.ville, zone_fiscale: prog.zone_fiscale, fiscalites, prixMin }),
     })
-    .then(r => { if (!r.ok) { setTexte(FALLBACK); setLoading(false); return null } return r.json() })
-    .then(d => { if (!d) return; setTexte(d.content?.[0]?.text || FALLBACK); setLoading(false) })
+    .then(r => (r.ok ? r.json() : null))
+    .then(d => { setTexte(d?.texte || FALLBACK); setLoading(false) })
     .catch(() => { setTexte(FALLBACK); setLoading(false) })
   }, [prog?.id])
 
