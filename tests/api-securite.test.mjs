@@ -1,4 +1,5 @@
 import { test, beforeEach, afterEach } from 'node:test'
+import { REGLAGES } from '../src/lib/reglages.js'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
@@ -23,6 +24,7 @@ function fakeRes() {
 const req = (origin, body, method = 'POST') => ({ method, headers: origin ? { origin } : {}, body })
 let calls, realFetch
 beforeEach(() => {
+  REGLAGES.assistantIA = true // ces tests vérifient le fonctionnement une fois réactivé
   calls = []; realFetch = globalThis.fetch; process.env.ANTHROPIC_API_KEY = 'cle-de-test'
   globalThis.fetch = async (url, opts) => { calls.push(JSON.parse(opts.body)); return { ok: true, json: async () => ({ content: [{ text: 'Réponse.' }] }) } }
 })

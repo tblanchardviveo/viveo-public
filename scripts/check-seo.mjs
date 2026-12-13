@@ -93,3 +93,10 @@ test('favicon.ico : fichier ICO valide avec 16, 32 et 48 px, déclaré dans la p
   assert.deepEqual(sizes, [16, 32, 48])
   assert.match(read('index.html'), /<link rel="icon" href="\/favicon\.ico" sizes="any"/)
 })
+
+test('widget partenaires : script neutralisé tant que l\'assistant IA est désactivé', async () => {
+  const { REGLAGES } = await import('../src/lib/reglages.js')
+  const js = read('widgets/chatbot.js')
+  if (REGLAGES.assistantIA) assert.match(js, /createElement\('iframe'\)/)
+  else { assert.doesNotMatch(js, /createElement/); assert.match(js, /désactivé/) }
+})

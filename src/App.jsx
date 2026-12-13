@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route, useLocation, Navigate, useParams } from 'react-router-dom'
 import ScrollToTop from './components/ScrollToTop'
 import ChatbotWidget from './components/ChatbotWidget'
+import { REGLAGES } from './lib/reglages'
 import FloatingDiagnostic from './components/FloatingDiagnostic'
 import { useSeo } from './seo/useSeo'
 import Header from './components/layout/Header'
@@ -106,7 +107,7 @@ function AppContent() {
             <Route path="/demo-espace-client" element={<DemoEspaceClient />} />
             <Route path="/politique-de-confidentialite" element={<PolitiqueConfidentialite />} />
             <Route path="/diagnostic" element={<DiagnosticWidget />} />
-            <Route path="/widget/chatbot" element={<WidgetChatbot />} />
+            <Route path="/widget/chatbot" element={REGLAGES.assistantIA ? <WidgetChatbot /> : null} />
             <Route path="/widget/diagnostic" element={<WidgetDiagnostic />} />
             <Route path="/widget/contact" element={<WidgetContact />} />
             <Route path="/widget/ptz" element={<WidgetPtz />} />
@@ -120,7 +121,7 @@ function AppContent() {
       </main>
       {!isWidget && <Footer />}
       {!isWidget && <FloatingDiagnostic />}
-      {!isWidget && <ChatbotWidget />}
+      {!isWidget && REGLAGES.assistantIA && <ChatbotWidget />}
       {!isWidget && <ConsentBanner />}
     </>
   )

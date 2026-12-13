@@ -3,8 +3,11 @@
 // Le navigateur n'envoie que les données du programme ; la consigne est construite ici.
 import { validerProgramme, consigneAnalyse } from '../src/lib/analyseFiscale.js'
 import { protegerRequete } from '../src/lib/apiSecurite.js'
+import { REGLAGES } from '../src/lib/reglages.js'
 
 export default async function handler(req, res) {
+  // En pause : aucune requête n'atteint Anthropic, même si une clé est présente.
+  if (!REGLAGES.assistantIA) return res.status(503).json({ error: 'Service désactivé' })
   if (!protegerRequete(req, res)) return
 
   const prog = validerProgramme(req.body)

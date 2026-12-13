@@ -8,6 +8,7 @@ import { metaFor } from '../src/seo/meta.js'
 import { SITE_URL, SITE_NAME } from '../src/seo/site.js'
 import { jsonLd } from '../src/seo/jsonld.js'
 import { loadArticles } from './blog-source.mjs'
+import { REGLAGES } from '../src/lib/reglages.js'
 
 const DIST = new URL('../dist/', import.meta.url)
 const template = readFileSync(new URL('index.html', DIST), 'utf8')
@@ -59,6 +60,9 @@ write('404.html', render(metaFor('/__404__'), /canonical|og:url/))
 const today = new Date().toISOString().slice(0, 10)
 const urls = pages.filter(p => p.sitemap).map(p => `  <url><loc>${p.meta.canonical}</loc><lastmod>${today}</lastmod></url>`)
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<!-- ${esc(blog.note)} -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`)
+// Widget chatbot des partenaires : script neutralisé tant que l'assistant IA est en pause
+// (le fichier source public/widgets/chatbot.js est conservé tel quel).
+if (!REGLAGES.assistantIA) write('widgets/chatbot.js', '/* Widget chatbot VIVEO Patrimoine : service momentanément désactivé. */\n')
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`)
 
 console.log(`✓ prerender : ${pages.length} pages, sitemap ${urls.length} URL, 404.html, _shell.html`)

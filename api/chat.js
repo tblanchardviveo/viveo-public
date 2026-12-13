@@ -2,9 +2,12 @@
 // Chatbot VIVEO : la consigne est choisie côté serveur selon le profil (site ou widget).
 // Le navigateur n'envoie que le profil et la conversation, validée et bornée.
 import { protegerRequete } from '../src/lib/apiSecurite.js'
+import { REGLAGES } from '../src/lib/reglages.js'
 import { CONSIGNES, LIMITES, validerConversation } from '../src/lib/chatbot.js'
 
 export default async function handler(req, res) {
+  // En pause : aucune requête n'atteint Anthropic, même si une clé est présente.
+  if (!REGLAGES.assistantIA) return res.status(503).json({ error: 'Service désactivé' })
   if (!protegerRequete(req, res)) return
 
   const { profil, messages } = req.body || {}
