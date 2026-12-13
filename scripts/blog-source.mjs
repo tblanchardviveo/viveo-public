@@ -12,12 +12,15 @@ export function supabaseConfig(env) {
   return null
 }
 
+// Même requête que src/pages/Blog.jsx : table articles, toutes les colonnes, publiés, du plus récent au plus ancien.
+export const ARTICLES_QUERY = 'articles?select=*&publie=eq.true&order=created_at.desc'
+
 const SAFE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 export function articlePages(rows) {
   return (rows || []).filter(a => a && SAFE_SLUG.test(a.slug || '')).map(a => {
     const path = `/blog/${a.slug}`
-    return { path, sitemap: true, meta: metaFor(path, { title: `${a.meta_title || a.titre} | VIVEO Patrimoine`, description: a.meta_description || undefined }) }
+    return { path, sitemap: true, meta: metaFor(path, { title: `${a.meta_title || a.titre} | VIVEO Patrimoine`, description: a.meta_description || a.extrait || undefined }) }
   })
 }
 
@@ -26,9 +29,12 @@ export async function loadArticles(env) {
   const cfg = supabaseConfig(env)
   if (!cfg) return { pages: [], note: 'articles non chargés : variables Supabase absentes pendant la construction' }
   try {
-    const res = await fetch(`${cfg.url}/rest/v1/articles?select=slug,titre,meta_title,meta_description&publie=eq.true`,
+    const res = await fetch(`${cfg.url}/rest/v1/${ARTICLES_QUERY}`,
       { headers: { apikey: cfg.key, Authorization: `Bearer ${cfg.key}` } })
-    if (!res.ok) return { pages: [], note: `articles non chargés : Supabase a répondu HTTP ${res.status}` }
+    if (!res.ok) {
+      const detail = (await res.text().catch(() => '')).replace(/\s+/g, ' ').replace(/--/g, '-').slice(0, 160)
+      return { pages: [], note: `articles non chargés : Supabase a répondu HTTP ${res.status} ${detail}`.trim() }
+    }
     const rows = await res.json()
     const pages = articlePages(rows)
     return { pages, note: `${pages.length} article(s) sur ${rows.length} publié(s), source ${cfg.source}` }

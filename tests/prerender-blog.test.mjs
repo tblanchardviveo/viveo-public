@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { supabaseConfig, articlePages } from '../scripts/blog-source.mjs'
+import { supabaseConfig, articlePages, ARTICLES_QUERY } from '../scripts/blog-source.mjs'
 
 test('configuration Supabase : valeurs nettoyées (espaces, retour à la ligne, barre finale)', () => {
   const c = supabaseConfig({ VITE_SUPABASE_URL: ' https://x.supabase.co/\n', VITE_SUPABASE_ANON_KEY: ' abc \n' })
@@ -25,4 +25,19 @@ test('articles : seuls les slugs sûrs deviennent des pages', () => {
   assert.deepEqual(pages.map(p => p.path), ['/blog/mon-article-2026'])
   assert.equal(pages[0].meta.title, 'Mon article | VIVEO Patrimoine')
   assert.equal(pages[0].meta.canonical, 'https://www.viveo-patrimoine.fr/blog/mon-article-2026')
+})
+
+test('requête identique à celle de la page Blog (table articles, toutes colonnes, publie = true, tri par date)', () => {
+  assert.equal(ARTICLES_QUERY, 'articles?select=*&publie=eq.true&order=created_at.desc')
+})
+
+test('description : meta_description, sinon extrait, sinon description par défaut', () => {
+  const [a, b, c] = articlePages([
+    { slug: 'a', titre: 'A', meta_description: 'Meta' },
+    { slug: 'b', titre: 'B', extrait: 'Extrait de B' },
+    { slug: 'c', titre: 'C' },
+  ])
+  assert.equal(a.meta.description, 'Meta')
+  assert.equal(b.meta.description, 'Extrait de B')
+  assert.match(c.meta.description, /blog VIVEO Patrimoine/)
 })
