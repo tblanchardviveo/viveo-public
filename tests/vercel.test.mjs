@@ -16,7 +16,7 @@ test('plus de renvoi universel vers index.html (sinon pas de vraie 404)', () => 
 
 test('repli des fiches et articles vers la coquille', () => {
   for (const src of ['/programmes/:id', '/blog/:slug'])
-    assert.equal(v.rewrites.find(r => r.source === src)?.destination, '/_shell.html', src)
+    assert.equal(v.rewrites.find(r => r.source === src)?.destination, '/_shell', src)
 })
 
 test('les réécritures client et admin sont conservées', () => {
@@ -54,4 +54,10 @@ test('les prototypes sont bien exclus', async () => {
   const { pathToRegexp } = await import('path-to-regexp')
   const res = v.headers.filter(h => h.headers.some(x => /noindex/.test(x.value))).map(h => pathToRegexp(h.source))
   for (const p of ['/lmnp-viveo', '/lmnp-viveo.html', '/homepage-preview.html', '/simulateur-fiscal-viveo']) assert.ok(res.some(re => re.test(p)), p)
+})
+
+test('cleanUrls : aucune réécriture vers un fichier .html (Vercel ne le trouve pas et renvoie 404)', () => {
+  const cfg = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'))
+  assert.equal(cfg.cleanUrls, true)
+  for (const r of cfg.rewrites) assert.doesNotMatch(r.destination, /\.html$/, r.source)
 })
