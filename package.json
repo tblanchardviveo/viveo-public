@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "build": "vite build && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "test": "node --test tests/",
+    "check:seo": "node --test scripts/check-seo.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.4",
@@ -21,6 +23,8 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.4.1",
+    "path-to-regexp": "^6.1.0",
+    "sharp": "^0.35.6",
     "vite": "^6.3.2"
   }
 }

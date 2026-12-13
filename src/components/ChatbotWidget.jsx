@@ -7,11 +7,6 @@ const QUICK_REPLIES = [
   'Quels sont vos dispositifs fiscaux ?',
 ]
 
-const SYSTEM_PROMPT = `Tu es l'assistant virtuel de VIVEO Patrimoine, cabinet de gestion de patrimoine spécialisé en immobilier neuf (VEFA).
-Ton rôle : répondre aux questions des visiteurs sur les programmes, les dispositifs fiscaux (LMNP, Déficit Foncier, Nue-Propriété, Loi Malraux, Monuments Historiques, Denormandie, Jeanbrun, LMNP Géré), le financement et l'accompagnement VIVEO.
-Sois concis (max 3 phrases), professionnel et chaleureux. Propose toujours de prendre rendez-vous si pertinent.
-Ne donne jamais de conseil fiscal personnalisé — oriente vers un conseiller VIVEO.`
-
 export default function ChatbotWidget() {
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState([
@@ -40,12 +35,12 @@ export default function ChatbotWidget() {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ system: SYSTEM_PROMPT, messages: apiMessages })
+        body: JSON.stringify({ profil: 'site', messages: apiMessages })
       })
 
       if (!res.ok) throw new Error('Erreur serveur')
       const data = await res.json()
-      const reply = data.content?.[0]?.text || "Désolé, je n'ai pas pu traiter votre demande."
+      const reply = data.texte || "Désolé, je n'ai pas pu traiter votre demande."
       setMessages(prev => [...prev, { from: 'bot', text: reply }])
     } catch {
       setMessages(prev => [...prev, { from: 'bot', text: "Désolé, une erreur s'est produite. N'hésitez pas à nous contacter directement." }])
@@ -125,6 +120,7 @@ export default function ChatbotWidget() {
     )}
     <div style={{ padding: '12px 16px', borderTop: '1px solid #eee', display: 'flex', gap: 8 }}>
       <input
+        maxLength={1000}
         value={input}
         onChange={e => setInput(e.target.value)}
         onKeyDown={e => e.key === 'Enter' && send(input)}

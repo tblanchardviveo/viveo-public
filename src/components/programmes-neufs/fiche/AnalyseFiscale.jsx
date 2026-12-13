@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { REGLAGES } from '../../../lib/reglages'
 const S = {
   box:  { background:'linear-gradient(160deg,#0D1627 0%,#111C33 100%)', borderRadius:12, padding:'24px' },
   hd:   { display:'flex', alignItems:'center', gap:12, marginBottom:16 },
@@ -10,27 +11,27 @@ const S = {
   dot:  { display:'inline-block', width:6, height:6, borderRadius:'50%', background:'#A67C52',
           animation:'pulse 1.2s ease-in-out infinite', margin:'0 3px' },
   txt:  { fontFamily:'Raleway,sans-serif', fontSize:14, color:'rgba(255,255,255,.78)', lineHeight:1.75 },
+  rdv:  { display:'inline-block', marginTop:12, color:'#A67C52', fontFamily:'Raleway,sans-serif', fontSize:13, fontWeight:600, textDecoration:'none' },
   na:   { color:'rgba(255,255,255,.35)', fontFamily:'Raleway,sans-serif', fontSize:13 },
 }
 const FALLBACK = 'Analyse fiscale disponible sur rendez-vous'
 export default function AnalyseFiscale({ prog, fiscalites, prixMin }) {
-  const [texte, setTexte] = useState('')
-  const [loading, setLoading] = useState(true)
+  // Assistant IA en pause : message de rendez-vous affiché directement, sans appel au serveur.
+  const [texte, setTexte] = useState(REGLAGES.assistantIA ? '' : FALLBACK)
+  const [loading, setLoading] = useState(REGLAGES.assistantIA)
 
   useEffect(() => {
     if (!prog) return
     if (!fiscalites.length) { setLoading(false); return }
-    const key = import.meta.env.VITE_ANTHROPIC_KEY
-    if (!key) { setTexte(FALLBACK); setLoading(false); return }
-    const prixStr = prixMin ? Math.round(prixMin).toLocaleString('fr-FR') + ' €' : 'non communiqué'
-    const prompt = `Programme immobilier neuf "${prog.libelle}" à ${prog.ville} (${prog.zone_fiscale||'zone non précisée'}). Dispositifs fiscaux disponibles : ${fiscalites.join(', ')}. Prix à partir de ${prixStr}. En 150 mots maximum, rédigez une analyse fiscale concise expliquant quel dispositif est le plus adapté pour un investisseur type et pourquoi, avec un exemple chiffré simplifié (loyer, rendement ou économie fiscale). Ton expert et accessible.`
-    fetch('https://api.anthropic.com/v1/messages', {
+    if (!REGLAGES.assistantIA) return
+    // Appel via la fonction serveur : la clé Anthropic n'est jamais envoyée au navigateur.
+    fetch('/api/analyse-fiscale', {
       method: 'POST',
-      headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json', 'anthropic-dangerous-direct-browser-access': 'true' },
-      body: JSON.stringify({ model: 'claude-sonnet-4-6', max_tokens: 350, messages: [{ role: 'user', content: prompt }] })
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ libelle: prog.libelle, ville: prog.ville, zone_fiscale: prog.zone_fiscale, fiscalites, prixMin }),
     })
-    .then(r => { if (!r.ok) { setTexte(FALLBACK); setLoading(false); return null } return r.json() })
-    .then(d => { if (!d) return; setTexte(d.content?.[0]?.text || FALLBACK); setLoading(false) })
+    .then(r => (r.ok ? r.json() : null))
+    .then(d => { setTexte(d?.texte || FALLBACK); setLoading(false) })
     .catch(() => { setTexte(FALLBACK); setLoading(false) })
   }, [prog?.id])
 
@@ -41,13 +42,13 @@ export default function AnalyseFiscale({ prog, fiscalites, prixMin }) {
         <div style={S.ico}>✦</div>
         <div>
           <div style={S.titl}>Analyse fiscale VIVEO</div>
-          <div style={S.sub}>Généré par Claude AI · À titre indicatif uniquement</div>
+          {REGLAGES.assistantIA && <div style={S.sub}>Généré par Claude AI · À titre indicatif uniquement</div>}
         </div>
       </div>
       {loading
         ? <div style={S.spin}><span style={{...S.dot,animationDelay:'0s'}}/><span style={{...S.dot,animationDelay:'.2s'}}/><span style={{...S.dot,animationDelay:'.4s'}}/></div>
         : !fiscalites.length ? <div style={S.na}>Aucun dispositif fiscal renseigné pour ce programme.</div>
-        : <div style={S.txt}>{texte}</div>}
+        : <div style={S.txt}>{texte}{texte === FALLBACK && <div><a href="/rdv-decouverte" style={S.rdv}>Prendre rendez-vous →</a></div>}</div>}
     </div>
   )
 }

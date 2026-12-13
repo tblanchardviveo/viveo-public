@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { filtrerFiscalites } from '../../../lib/fiscalites'
 const eur = n => n ? new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n) : '—'
 const surf = n => n && n > 0 ? `${n} m²` : '—'
 const prixLot = l => l.prix_ttc_20 || l.prix_ttc_10 || l.prix_ttc_55 || l.prix_ht_immobilier
@@ -51,7 +52,7 @@ export default function TableauLotsFiche({ lots }) {
                     <td style={S.td}>{surf(l.surface_habitable)}</td>
                     <td style={S.td}>{l.etage||'—'}</td>
                     <td style={{...S.td,fontWeight:700,color:'#A67C52'}}>{eur(prixLot(l))}</td>
-                    <td style={S.td}>{(l.fiscalites||[]).filter(f=>!f.includes('NON DEFINIE')).map(f=><span key={f} style={S.ptag}>{f}</span>)}</td>
+                    <td style={S.td}>{filtrerFiscalites(l.fiscalites).map(f=><span key={f} style={S.ptag}>{f}</span>)}</td>
                     <td style={S.td}>{l.date_livraison_label||'—'}</td>
                   </tr>
                 ))}

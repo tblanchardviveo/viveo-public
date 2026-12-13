@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom'
 import { useReveal } from '../hooks/useReveal'
 import LiensEtudesMarche from '../components/LiensEtudesMarche'
 
-const WP = 'https://viveopromotion-t3jrcqwfw3.live-website.com'
 const eye = { display: 'flex', alignItems: 'center', gap: 12, marginBottom: 24 }
 const eyeLine = { width: 32, height: 1, background: '#A67C52' }
 const eyeText = { fontFamily: "'Raleway',sans-serif", fontWeight: 600, fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.22em', color: '#A67C52' }
@@ -22,7 +21,7 @@ export default function Investir() {
   return (
     <>
       {/* Hero */}
-            <section style={{ position: 'relative', backgroundImage: "url('/images/IMG_0602.png')", backgroundSize: 'cover', backgroundPosition: 'center', padding: '120px 6vw 80px' }}>
+            <section style={{ position: 'relative', backgroundImage: "url('/images/IMG_0602.webp')", backgroundSize: 'cover', backgroundPosition: 'center', padding: '120px 6vw 80px' }}>
                       <div style={{ position: 'absolute', inset: 0, background: heroOverlay }} />
                       <div style={{ position: 'relative', zIndex: 1 }}>
         <div style={eye}><span style={eyeLine} /><span style={eyeText}>INVESTIR</span></div>
@@ -58,7 +57,7 @@ export default function Investir() {
         <div style={{ display: 'flex', gap: 60, flexWrap: 'wrap', alignItems: 'flex-start' }}>
           <div style={{ flex: '1 1 40%', minWidth: 280 }}>
             <h2 style={h2Style('#111C33')}>{'Acquérir à prix réduit —'}<br /><em style={{ fontStyle: 'italic', color: '#A67C52' }}>{'récupérer la pleine propriété.'}</em></h2>
-            <p style={pStyle('#555')}>{'Décote de 30 à 40% à l’achat, aucune gestion locative, aucune fiscalité sur les revenus fonciers pendant la Durée du démembrement. Un investissement patrimonial long terme.'}</p>
+            <p style={pStyle('#555')}>{'Décote de 30 à 40% à l’achat, aucune gestion locative, aucune fiscalité sur les revenus fonciers pendant la durée du démembrement. Un investissement patrimonial long terme.'}</p>
             <div style={{ marginTop: 24 }}>
               {['Décote significative sur le prix d’achat', 'Zéro gestion, zéro charges, zéro fiscalité foncière', 'Récupération automatique de la pleine propriété'].map((t, i) => <p key={i} style={{ fontFamily: "'Raleway',sans-serif", fontSize: 14, color: '#555', marginBottom: 8 }}>{'✓'} {t}</p>)}
             </div>
@@ -75,7 +74,7 @@ export default function Investir() {
         <h2 style={h2Style()}>{'Réduire ses impôts —'}<br /><em style={{ fontStyle: 'italic', color: '#C4976A' }}>{'par la rénovation.'}</em></h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', gap: 20, marginTop: 32 }}>
           {[
-            ['Travaux déductibles', 'Impûtation sur le revenu global jusqu’à 10 700 €/an'],
+            ['Travaux déductibles', 'Imputation sur le revenu global jusqu’à 10 700 €/an'],
             ['Patrimoine ancien', 'Réhabilitation de biens de caractère en centre-ville'],
             ['Double levier', 'Valorisation du bien + avantage fiscal immédiat'],
             ['Report possible', 'Déficit reportable sur 10 ans sur les revenus fonciers']

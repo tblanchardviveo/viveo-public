@@ -1,6 +1,5 @@
 import { useState } from 'react'
 
-const WP = 'https://viveopromotion-t3jrcqwfw3.live-website.com'
 const eyeLine = { width: 32, height: 1, background: '#111C33' }
 const eyeText = {
   fontFamily: "'Raleway',sans-serif", fontWeight: 500, fontSize: 11,

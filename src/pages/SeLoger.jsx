@@ -2,7 +2,6 @@ import { useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useReveal } from '../hooks/useReveal'
 
-const WP = 'https://viveopromotion-t3jrcqwfw3.live-website.com'
 const eye = { display: 'flex', alignItems: 'center', gap: 12, marginBottom: 24 }
 const eyeLine = { width: 32, height: 1, background: '#A67C52' }
 const eyeText = { fontFamily: "'Raleway',sans-serif", fontWeight: 600, fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.22em', color: '#A67C52' }
@@ -18,21 +17,21 @@ const imgCard = { width: '100%', height: 200, objectFit: 'cover', borderRadius: 
 const tabsData = [
   { id: 'premier-achat', title: 'Premier achat', subtitle: 'PTZ, dispositifs primo-accédants, accompagnement financement.', content: "Vous achetez pour la première fois ? VIVEO vous guide à chaque étape : identification du programme idéal, montage du dossier PTZ (Prêt à Taux Zéro), simulation de financement et coordination avec nos partenaires bancaires. Bénéficiez de frais de notaire réduits (2 à 3 %) et d'un accompagnement personnalisé jusqu'à la remise des clés.", points: ['Éligibilité PTZ vérifiée et optimisée', 'Frais de notaire réduits dans le neuf', 'Accompagnement financement de A à Z', 'Choix des matériaux et personnalisation'] },
   { id: 'changement-vie', title: 'Changement de vie', subtitle: 'Vente + achat simultané, bridge loan, coordination notaires.', content: "Vous changez de région, agrandissez votre famille ou souhaitez un cadre de vie différent ? VIVEO coordonne la vente de votre bien actuel et l'acquisition de votre nouveau logement neuf. Nous gérons le calendrier, le prêt-relais et la synchronisation entre notaires pour une transition fluide et sans stress.", points: ['Coordination vente / achat simultané', 'Prêt-relais et bridge loan optimisés', 'Synchronisation des notaires', 'Zéro période sans logement'] },
-  { id: 'construction-neuve', title: 'Construction neuve', subtitle: 'VEFA, garanties, suivi chantier, appels de fonds, livraison.', content: "Acheter en VEFA (Vente en l'État Futur d'Achèvement), c'est bénéficier d'un logement aux dernières normes énergétiques avec des garanties solides. VIVEO vous accompagne dans le suivi du chantier, le calendrier des appels de fonds et les étapes clés jusqu'à la livraison et la levée de réserves.", points: ['Garantie décennale et parfait achèvement', 'Suivi chantier et appels de fonds', 'Normes RT2020, basse consommation', 'Personnalisation des finitions'] }
+  { id: 'construction-neuve', title: 'Construction neuve', subtitle: 'VEFA, garanties, suivi chantier, appels de fonds, livraison.', content: "Acheter en VEFA (Vente en l'État Futur d'Achèvement), c'est bénéficier d'un logement aux dernières normes énergétiques avec des garanties solides. VIVEO vous accompagne dans le suivi du chantier, le calendrier des appels de fonds et les étapes clés jusqu'à la livraison et la levée de réserves.", points: ['Garantie décennale et parfait achèvement', 'Suivi chantier et appels de fonds', 'Normes RE2020, basse consommation', 'Personnalisation des finitions'] }
 ]
 
 const destinations = [
-  { title: 'En bord de mer', desc: "Côte d'Opale, Atlantique, Méditerranée — réveillez-vous face à l'horizon.", img: `${WP}/wp-content/uploads/2026/03/IMG_0463.png` },
-  { title: 'À la montagne', desc: 'Alpes, Pyrénées, Vosges — un chalet ou un appartement au pied des sommets.', img: `${WP}/wp-content/uploads/2026/02/IMG_0462.png` },
-  { title: 'À la campagne', desc: "Provence, Périgord, Normandie — le charme d'une vie au vert, en toute sérénité.", img: `${WP}/wp-content/uploads/2026/02/IMG_0466.png` },
-  { title: 'En ville', desc: "Paris, Lyon, Bordeaux, Lille — un pied-à-terre urbain pour vos escapades.", img: `${WP}/wp-content/uploads/2026/03/IMG_0505.png` }
+  { title: 'En bord de mer', desc: "Côte d'Opale, Atlantique, Méditerranée — réveillez-vous face à l'horizon.", img: `/images/wp/IMG_0463.webp` },
+  { title: 'À la montagne', desc: 'Alpes, Pyrénées, Vosges — un chalet ou un appartement au pied des sommets.', img: `/images/wp/IMG_0462.webp` },
+  { title: 'À la campagne', desc: "Provence, Périgord, Normandie — le charme d'une vie au vert, en toute sérénité.", img: `/images/wp/IMG_0466.webp` },
+  { title: 'En ville', desc: "Paris, Lyon, Bordeaux, Lille — un pied-à-terre urbain pour vos escapades.", img: `/images/wp/IMG_0505.webp` }
 ]
 
 const neufCards = [
-  { title: 'Garanties', desc: 'Décennale + parfait achèvement', img: `${WP}/wp-content/uploads/2026/03/IMG_0644.png` },
-  { title: 'Frais réduits', desc: 'Frais de notaire 2-3% vs 7-8%', img: `${WP}/wp-content/uploads/2026/03/IMG_0645.png` },
-  { title: 'Performance', desc: 'RT2020, basse consommation', img: `${WP}/wp-content/uploads/2026/03/IMG_0646.png` },
-  { title: 'Personnalisation', desc: 'Choix des matériaux avant construction', img: `${WP}/wp-content/uploads/2026/03/IMG_0647.png` }
+  { title: 'Garanties', desc: 'Décennale + parfait achèvement', img: `/images/wp/IMG_0644.webp` },
+  { title: 'Frais réduits', desc: 'Frais de notaire 2-3% vs 7-8%', img: `/images/wp/IMG_0645.webp` },
+  { title: 'Performance', desc: 'RE2020, basse consommation', img: `/images/wp/IMG_0646.webp` },
+  { title: 'Personnalisation', desc: 'Choix des matériaux avant construction', img: `/images/wp/IMG_0647.webp` }
 ]
 
 const Sec = ({ bg, children, id }) => { const ref = useReveal(); return <section ref={ref} id={id} style={{ background: bg || '#111C33', padding: 'clamp(60px,10vw,120px) clamp(20px,5vw,80px)' }}>{children}</section> }
@@ -46,7 +45,7 @@ export default function SeLoger() {
   return (
     <>
       {/* Hero */}
-      <section style={{ position: 'relative', minHeight: '55vh', display: 'flex', alignItems: 'center', background: `${heroOverlay}, url('${WP}/wp-content/uploads/2025/01/salon-design-lumineux.jpg') center/cover` }}>
+      <section style={{ position: 'relative', minHeight: '55vh', display: 'flex', alignItems: 'center', background: `${heroOverlay}, url('/images/appartement-terrasse.webp') center/cover` }}>
         <div style={{ position: 'relative', zIndex: 2, padding: 'clamp(100px,12vw,160px) clamp(20px,5vw,80px) clamp(60px,8vw,100px)' }}>
           <h1 style={{ fontFamily: "'Playfair Display',Georgia,serif", fontSize: 'clamp(36px,5vw,64px)', fontWeight: 400, lineHeight: 1.1, color: '#fff', marginBottom: 16 }}>
             {'Votre chez-vous —'}<br /><em style={{ fontStyle: 'italic', color: '#C4976A' }}>sans les complications.</em>
@@ -92,7 +91,7 @@ export default function SeLoger() {
             <p style={{ ...pStyle('#555'), marginTop: 12 }}>{"Nous sélectionnons des programmes neufs dans les destinations les plus prisées de France : littoral atlantique et méditerranéen, stations de montagne, villages de caractère et métropoles dynamiques. Chaque projet est étudié pour allier plaisir d'usage, confort au quotidien et valorisation patrimoniale à long terme."}</p>
           </div>
           <div style={{ borderRadius: 12, overflow: 'hidden' }}>
-            <img src={`${WP}/wp-content/uploads/2026/03/IMG_0489.png`} alt="Vue mer résidence secondaire" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 12 }} />
+            <img src={`/images/wp/IMG_0489.webp`} alt="Vue mer résidence secondaire" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 12 }} />
           </div>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', gap: 20, marginTop: 48 }}>

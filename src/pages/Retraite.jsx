@@ -9,7 +9,6 @@ import CtaRetraite from '../components/retraite/CtaRetraite'
 export default function Retraite() {
   useEffect(() => {
     window.scrollTo(0, 0)
-    document.title = 'Préparer ma retraite | VIVEO Patrimoine'
   }, [])
 
   return (

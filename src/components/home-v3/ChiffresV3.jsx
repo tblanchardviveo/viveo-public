@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 function useCounter(end, duration, start) {
-  const [val, setVal] = useState(0)
+  // Valeur finale affichée d'emblée (robots, aperçus) ; animation de 0 à la valeur à l'apparition.
+  const [val, setVal] = useState(end)
   useEffect(() => {
     if (!start) return
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
     let startTime = null
     const step = (ts) => {
       if (!startTime) startTime = ts
@@ -28,7 +30,6 @@ export default function ChiffresV3() {
   }, [])
 
   const c1 = useCounter(27, 1800, vis)
-  const c2 = useCounter(100, 1800, vis)
 
   const numStyle = {
     fontFamily: "'Playfair Display',Georgia,serif", fontWeight: 200,
@@ -59,14 +60,14 @@ export default function ChiffresV3() {
           <div style={detailStyle}>{"d'expérience côté promoteur"}</div>
         </div>
         <div style={sep} />
-        {/* 100% */}
+        {/* 0 € */}
         <div>
           <div style={{ display: 'flex', alignItems: 'flex-start' }}>
-            <span style={numStyle}>{c2}</span>
-            <span style={{ fontFamily: "'Raleway',sans-serif", fontWeight: 300, fontSize: 'clamp(40px,6vw,80px)', color: 'rgba(255,255,255,0.40)', marginTop: 16 }}>%</span>
+            <span style={numStyle}>0</span>
+            <span style={{ fontFamily: "'Raleway',sans-serif", fontWeight: 300, fontSize: 'clamp(40px,6vw,80px)', color: 'rgba(255,255,255,0.40)', marginTop: 16 }}>€</span>
           </div>
-          <div style={labelStyle}>{"INDÉPENDANT"}</div>
-          <div style={detailStyle}>{"aucune exclusivité promoteur"}</div>
+          <div style={labelStyle}>{"DE FRAIS POUR VOUS"}</div>
+          <div style={detailStyle}>{"rémunération versée par le promoteur"}</div>
         </div>
         <div style={sep} />
         {/* A->Z */}

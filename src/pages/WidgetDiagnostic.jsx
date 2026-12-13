@@ -10,7 +10,7 @@ const STEPS = [
   { key: 'experience', label: 'Votre expérience locative ?', options: ['Aucune', 'Un premier investissement', 'Investisseur confirmé', 'Patrimoine constitué'] },
 ]
 
-const BASE = 'https://viveo-patrimoine.fr'
+const BASE = 'https://www.viveo-patrimoine.fr'
 
 export default function WidgetDiagnostic() {
   const [params] = useSearchParams()

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { supabase } from '../supabase'
 import InternalLinks from '../components/InternalLinks'
+import { usePageMeta } from '../seo/useSeo'
 
 // Simple markdown-to-HTML converter
 function markdownToHtml(md) {
@@ -36,6 +37,9 @@ export default function BlogArticle() {
     }
     load()
   }, [slug])
+  usePageMeta(loading ? null : article
+    ? { title: `${article.meta_title || article.titre} | VIVEO Patrimoine`, description: article.meta_description || undefined }
+    : { title: 'Article introuvable | VIVEO Patrimoine', index: false })
   if (loading) return (
     <div style={{ background: 'var(--navy-deep)', minHeight: '80vh', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
       <p style={{ color: 'rgba(255,255,255,0.5)', fontFamily: "'Raleway', sans-serif" }}>Chargement...</p>
@@ -49,12 +53,6 @@ export default function BlogArticle() {
   )
   return (
     <div style={{ background: 'var(--navy-deep)', minHeight: '80vh' }}>
-      {article.meta_description && (
-        <head>
-          <meta name="description" content={article.meta_description} />
-          <title>{article.meta_title || article.titre} - VIVEO Patrimoine</title>
-        </head>
-      )}
       <div style={{ maxWidth: 740, margin: '0 auto', padding: '80px 24px' }}>
         <Link to="/blog" style={{ fontFamily: "'Raleway', sans-serif", fontSize: 13, color: 'var(--bronze)', textDecoration: 'none', fontWeight: 600, letterSpacing: '0.06em', display: 'inline-block', marginBottom: 40 }}>← Retour au blog</Link>
         {article.image_url && <img src={article.image_url} alt={article.titre} style={{ width: '100%', height: 360, objectFit: 'cover', borderRadius: 8, marginBottom: 40 }} />}

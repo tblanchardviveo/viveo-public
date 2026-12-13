@@ -8,6 +8,8 @@ import TableauLotsFiche from '../components/programmes-neufs/fiche/TableauLotsFi
 import AnalyseFiscale from '../components/programmes-neufs/fiche/AnalyseFiscale'
 import LocalisationFiche from '../components/programmes-neufs/fiche/LocalisationFiche'
 import CtaFiche from '../components/programmes-neufs/fiche/CtaFiche'
+import { usePageMeta } from '../seo/useSeo'
+import { filtrerFiscalites } from '../lib/fiscalites'
 
 const S = {
   page: { minHeight:'100vh', background:'#F7F5F1' },
@@ -55,6 +57,10 @@ export default function FicheProgrammeNeufs() {
       })
   }, [id])
 
+  usePageMeta(prog ? {
+    title: `${prog.libelle} à ${prog.ville} | VIVEO Patrimoine`,
+    description: `Programme immobilier neuf ${prog.libelle} à ${prog.ville} (${prog.code_postal}) : lots disponibles, livraison et localisation.`,
+  } : null)
   if (loading) return <div style={S.load}>Chargement...</div>
   if (error)   return <div style={S.err}>{error}</div>
 
@@ -63,7 +69,7 @@ export default function FicheProgrammeNeufs() {
   const dates = lots.map(l=>l.date_livraison_estimee).filter(Boolean).sort()
   const livraisonEst = dates[0] || null
   const livraisonLabel = lots.find(l=>l.date_livraison_estimee===livraisonEst)?.date_livraison_label || null
-  const fiscalites = [...new Set(lots.flatMap(l=>l.fiscalites||[]).filter(f=>!f.includes('NON DEFINIE')))]
+  const fiscalites = filtrerFiscalites(lots.flatMap(l=>l.fiscalites||[]))
 
   return (
     <div style={S.page}>

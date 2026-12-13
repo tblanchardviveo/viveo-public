@@ -1,51 +1,39 @@
 // api/chat.js — Vercel Serverless Function
-// Proxy sécurisé pour le chatbot VIVEO
+// Chatbot VIVEO : la consigne est choisie côté serveur selon le profil (site ou widget).
+// Le navigateur n'envoie que le profil et la conversation, validée et bornée.
+import { protegerRequete } from '../src/lib/apiSecurite.js'
+import { REGLAGES } from '../src/lib/reglages.js'
+import { CONSIGNES, LIMITES, validerConversation } from '../src/lib/chatbot.js'
 
 export default async function handler(req, res) {
-  // CORS
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  // En pause : aucune requête n'atteint Anthropic, même si une clé est présente.
+  if (!REGLAGES.assistantIA) return res.status(503).json({ error: 'Service désactivé' })
+  if (!protegerRequete(req, res)) return
 
-  console.log('API KEY present:', !!process.env.ANTHROPIC_API_KEY);
-  console.log('Key first 10:', process.env.ANTHROPIC_API_KEY?.substring(0,10));
-  console.log('Request body:', JSON.stringify(req.body));
+  const { profil, messages } = req.body || {}
+  const system = Object.hasOwn(CONSIGNES, profil) ? CONSIGNES[profil] : null
+  const conversation = validerConversation(messages)
+  if (!system || !conversation) return res.status(400).json({ error: 'Requête invalide' })
 
-  if (req.method === 'OPTIONS') return res.status(200).end();
-  if (req.method !== 'POST') return res.status(405).json({ error: 'Méthode non autorisée' });
-
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) return res.status(500).json({ error: 'Configuration serveur manquante' });
+  const apiKey = process.env.ANTHROPIC_API_KEY
+  if (!apiKey) return res.status(503).json({ error: 'Assistant indisponible' })
 
   try {
-    const { messages, system } = req.body;
-
-    const response = await fetch('https://api.anthropic.com/v1/messages', {
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': apiKey,
-        'anthropic-version': '2023-06-01'
-      },
-      body: JSON.stringify({
-        model: 'claude-haiku-4-5-20251001',
-        max_tokens: 1000,
-        system: system || '',
-        messages
-      })
-    });
-
-    if (!response.ok) {
-      const errBody = await response.json();
-      console.log('Anthropic error:', JSON.stringify(errBody));
-      return res.status(response.status).json({ error: errBody });
+      headers: { 'content-type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({ model: 'claude-haiku-4-5-20251001', max_tokens: LIMITES.jetonsReponse, system, messages: conversation }),
+    })
+    if (!r.ok) {
+      console.error('chat : Anthropic HTTP', r.status)
+      return res.status(502).json({ error: 'Assistant indisponible' })
     }
-
-    const data = await response.json();
-    return res.status(200).json(data);
-
+    const data = await r.json()
+    const texte = data?.content?.[0]?.text
+    if (!texte) return res.status(502).json({ error: 'Assistant indisponible' })
+    return res.status(200).json({ texte })
   } catch (err) {
-    console.error('Erreur proxy chat:', err);
-    return res.status(500).json({ error: 'Erreur serveur interne' });
+    console.error('chat :', err.message)
+    return res.status(500).json({ error: 'Assistant indisponible' })
   }
 }

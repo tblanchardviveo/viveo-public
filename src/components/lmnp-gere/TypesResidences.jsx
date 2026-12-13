@@ -1,4 +1,3 @@
-const WP = 'https://viveopromotion-t3jrcqwfw3.live-website.com'
 const eyeLine = { width: 32, height: 1, background: '#A67C52' }
 const eyeText = {
   fontFamily: "'Raleway',sans-serif", fontWeight: 500, fontSize: 11,
@@ -7,21 +6,21 @@ const eyeText = {
 
 const cards = [
   {
-    img: `${WP}/wp-content/uploads/2026/03/IMG_0662.png`,
+    img: `/images/wp/IMG_0662.webp`,
     badge: 'PRIORITÉ VIVEO', badgeBronze: true,
     title: 'Résidences seniors',
     text: "4,8 millions de Français auront plus de 85 ans en 2050 (contre 2 millions aujourd'hui). Le besoin de logements services seniors va tripler. Nous en faisons notre priorité absolue.",
     stat: '+140%', statLabel: ' de seniors d’ici 2050'
   },
   {
-    img: `${WP}/wp-content/uploads/2026/03/IMG_0669.png`,
+    img: `/images/wp/IMG_0669.webp`,
     badge: 'PRIORITÉ VIVEO', badgeBronze: true,
     title: 'Résidences étudiantes',
     text: "2,7 millions d'étudiants pour seulement 350 000 places en résidences. Un taux d'équipement de 12% seulement. Le déficit est chronique, structurel, national — et ne se résorbe pas.",
     stat: '12%', statLabel: " taux d'équipement seulement (Sénat)"
   },
   {
-    img: `${WP}/wp-content/uploads/2026/03/IMG_0664.png`,
+    img: `/images/wp/IMG_0664.webp`,
     badge: 'SÉLECTION STRICTE VIVEO', badgeBronze: false,
     title: 'Résidences de tourisme',
     text: "Nous ne référençons que les gestionnaires dont la solidité financière, l'historique de paiement et le taux d'occupation sont vérifiés et documentés. La sélectivité est notre seule règle.",

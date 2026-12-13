@@ -30,7 +30,7 @@
 
   const iframe = document.createElement('iframe');
   iframe.id = 'viveo-chatbot-iframe';
-  const baseUrl = 'https://viveo-patrimoine.fr';
+  const baseUrl = 'https://www.viveo-patrimoine.fr';
   iframe.src = `${baseUrl}/widget/chatbot?cabinet=${cabinetId}&color=${encodeURIComponent(primaryColor)}`;
   iframe.style.cssText = `
     width: 360px; height: 500px; border: none; border-radius: 16px;

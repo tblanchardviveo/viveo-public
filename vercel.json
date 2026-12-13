@@ -1,12 +1,111 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
-    { "source": "/partenaire", "destination": "/app/partenaire", "permanent": false },
-    { "source": "/partenaire/:path*", "destination": "/app/partenaire/:path*", "permanent": false }
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "viveo-patrimoine.fr"
+        }
+      ],
+      "destination": "https://www.viveo-patrimoine.fr/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/partenaire",
+      "destination": "/app/partenaire",
+      "permanent": false
+    },
+    {
+      "source": "/partenaire/:path*",
+      "destination": "/app/partenaire/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/programmes-neufs",
+      "destination": "/programmes",
+      "permanent": true
+    },
+    {
+      "source": "/programmes-neufs/:id",
+      "destination": "/programmes/:id",
+      "permanent": true
+    },
+    {
+      "source": "/programme/:slug",
+      "destination": "/programmes",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/app/assets/:path*", "destination": "https://viveo-client-tau.vercel.app/app/assets/:path*" },
-    { "source": "/app/:path*", "destination": "https://viveo-client-tau.vercel.app/app/:path*" },
-    { "source": "/pilotage/:path*", "destination": "https://viveo-admin.vercel.app/pilotage/:path*" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/app/assets/:path*",
+      "destination": "https://viveo-client-tau.vercel.app/app/assets/:path*"
+    },
+    {
+      "source": "/app/:path*",
+      "destination": "https://viveo-client-tau.vercel.app/app/:path*"
+    },
+    {
+      "source": "/pilotage/:path*",
+      "destination": "https://viveo-admin.vercel.app/pilotage/:path*"
+    },
+    {
+      "source": "/programmes/:id",
+      "destination": "/_shell.html"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/_shell.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/souscrire",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/bienvenue",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/widget/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/programmes/:id",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/(homepage-preview|approche-gutenberg|viveo-template|lmnp-viveo|deficit-foncier-viveo|demo-espace-client-viveo|loi-denormandie-viveo|loi-jeanbrun-viveo|merite-fiscale-viveo|residence-principale-viveo|residence-secondaire-viveo|simulateur-financement-ptz-viveo|simulateur-fiscal-viveo)(\\.html)?",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
   ]
 }

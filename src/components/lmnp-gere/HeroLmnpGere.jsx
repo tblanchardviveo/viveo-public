@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
 
-const WP = 'https://viveopromotion-t3jrcqwfw3.live-website.com'
 
 const eyeLine = { width: 32, height: 1, background: '#A67C52' }
 const eyeText = {
@@ -29,7 +28,7 @@ export default function HeroLmnpGere() {
     }}>
       <div style={{
         position: 'absolute', inset: 0,
-        backgroundImage: `url('${WP}/wp-content/uploads/2026/03/IMG_0660.png')`,
+        backgroundImage: `url('/images/wp/IMG_0660.webp')`,
         backgroundSize: 'cover',
         backgroundPosition: `center calc(40% + ${scrollY * 0.35}px)`
       }} />

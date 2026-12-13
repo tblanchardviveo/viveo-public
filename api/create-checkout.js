@@ -14,7 +14,7 @@ const CORS = {
   'Access-Control-Allow-Headers': 'Content-Type',
 }
 
-const BASE = 'https://viveo-patrimoine.fr'
+const BASE = 'https://www.viveo-patrimoine.fr'
 
 export default async function handler(req, res) {
   Object.entries(CORS).forEach(([k, v]) => res.setHeader(k, v))

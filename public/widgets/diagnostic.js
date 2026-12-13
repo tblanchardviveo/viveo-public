@@ -32,7 +32,7 @@
   `;
 
   const iframe = document.createElement('iframe');
-  const baseUrl = 'https://viveo-patrimoine.fr';
+  const baseUrl = 'https://www.viveo-patrimoine.fr';
   iframe.src = `${baseUrl}/widget/diagnostic?cabinet=${cabinetId}&color=${encodeURIComponent(primaryColor)}`;
   iframe.style.cssText = 'width: 100%; height: 100%; border: none; background: white;';
 

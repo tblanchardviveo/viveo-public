@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
-const BASE = 'https://viveo-patrimoine.fr'
+const BASE = 'https://www.viveo-patrimoine.fr'
 
 export default function WidgetContact() {
   const [params] = useSearchParams()

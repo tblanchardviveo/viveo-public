@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useReveal } from '../../hooks/useReveal'
 
-const WP = 'https://viveopromotion-t3jrcqwfw3.live-website.com'
 const eye = { display: 'flex', alignItems: 'center', gap: 12, marginBottom: 24 }
 const eyeLine = { width: 32, height: 1, background: '#A67C52' }
 const eyeText = { fontFamily: "'Raleway',sans-serif", fontWeight: 600, fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.22em', color: '#A67C52' }
@@ -20,7 +19,7 @@ export default function LoiJeanbrun() {
   return (
     <>
       {/* Hero */}
-      <section style={{ background: `linear-gradient(160deg,rgba(17,28,51,0.55) 0%,rgba(17,28,51,0.75) 45%,rgba(17,28,51,0.92) 75%,rgba(17,28,51,1) 100%), url('${WP}/wp-content/uploads/2026/03/IMG_0656.png') center/cover no-repeat`, padding: '120px 6vw 80px' }}>
+      <section style={{ background: `linear-gradient(160deg,rgba(17,28,51,0.55) 0%,rgba(17,28,51,0.75) 45%,rgba(17,28,51,0.92) 75%,rgba(17,28,51,1) 100%), url('/images/wp/IMG_0656.webp') center/cover no-repeat`, padding: '120px 6vw 80px' }}>
         <div style={eye}><span style={eyeLine} /><span style={eyeText}>LOI JEANBRUN</span></div>
         <h1 style={{ fontFamily: "'Playfair Display',Georgia,serif", fontSize: 'clamp(42px,7vw,80px)', fontWeight: 300, lineHeight: 1, color: '#fff', letterSpacing: '-0.02em' }}>
           {'Investir dans le neuf —'}<br /><em style={{ fontStyle: 'italic', color: '#C4976A' }}>{'avec la loi Jeanbrun.'}</em>

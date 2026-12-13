@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 
-const WP = 'https://viveopromotion-t3jrcqwfw3.live-website.com'
 
 export default function HeroV3() {
   const [scrollY, setScrollY] = useState(0)
@@ -21,7 +20,7 @@ export default function HeroV3() {
       {/* Background parallax */}
       <div style={{
         position: 'absolute', inset: 0,
-        backgroundImage: "url('/images/IMG_0602.png')",
+        backgroundImage: "url('/images/IMG_0602.webp')",
         backgroundSize: 'cover',
         backgroundPosition: 'center 25%'
       }} />
@@ -86,7 +85,7 @@ export default function HeroV3() {
         }}>
           {"27 ans d'expérience côté promoteur."}<br />
           {"Un conseil indépendant, sans exclusivité,"}<br />
-          {"sans conflit d'intérêt."}
+          {"sans frais pour vous."}
         </p>
 
         {/* Pills */}

@@ -1,6 +1,5 @@
 import { useState } from 'react'
 
-const WP = 'https://viveopromotion-t3jrcqwfw3.live-website.com'
 
 export default function SimulateurRetraite() {
   const [salaire, setSalaire] = useState(4000)
