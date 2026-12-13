@@ -1,6 +1,5 @@
 import { useReveal } from '../../hooks/useReveal'
 
-const WP = 'https://viveopromotion-t3jrcqwfw3.live-website.com'
 
 export default function CtaHome() {
   const [ref, visible] = useReveal()

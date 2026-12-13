@@ -2,7 +2,6 @@ import { useState } from 'react'
 import CalcResidencePrincipale from '../components/CalcResidencePrincipale'
 import CalcInvestissement from '../components/CalcInvestissement'
 
-const WP = 'https://viveopromotion-t3jrcqwfw3.live-website.com'
 
 const Eyebrow = ({ children }) => (
   <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>

@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useReveal } from '../../hooks/useReveal'
 
-const WP = 'https://viveopromotion-t3jrcqwfw3.live-website.com'
 
 export default function HeroHome() {
   const [scrollY, setScrollY] = useState(0)
@@ -23,7 +22,7 @@ export default function HeroHome() {
       {/* BG with parallax */}
       <div style={{
         position: 'absolute', inset: 0,
-                  background: "url('/images/IMG_0602.png') center 30% / cover no-repeat",
+                  background: "url('/images/IMG_0602.webp') center 30% / cover no-repeat",
         backgroundPositionY: `calc(30% + ${scrollY * 0.4}px)`
       }} />
       {/* Overlay gradient */}

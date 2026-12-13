@@ -4,7 +4,6 @@ import { supabase } from '../supabase'
 import CarteQuartier from '../components/CarteQuartier'
 import InternalLinks from '../components/InternalLinks'
 
-const WP = 'https://viveopromotion-t3jrcqwfw3.live-website.com'
 const Eyebrow = ({ children }) => (
   <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
     <span style={{ width: 32, height: 1, background: 'var(--bronze)', display: 'block' }} />

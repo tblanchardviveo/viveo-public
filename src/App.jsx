@@ -47,7 +47,6 @@ const Souscrire = lazy(() => import('./pages/Souscrire'))
 const Bienvenue = lazy(() => import('./pages/Bienvenue'))
 const FicheProgrammeNeufs = lazy(() => import('./pages/FicheProgrammeNeufs'))
 
-const WP = 'https://viveopromotion-t3jrcqwfw3.live-website.com'
 function RedirectPNId() { const { id } = useParams(); return <Navigate to={`/programmes/${id}`} replace /> }
 
 function Header() {

@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useReveal } from '../hooks/useReveal'
 
-const WP = 'https://viveopromotion-t3jrcqwfw3.live-website.com'
 const eye = { display: 'flex', alignItems: 'center', gap: 12, marginBottom: 24 }
 const eyeLine = { width: 32, height: 1, background: '#A67C52' }
 const eyeText = { fontFamily: "'Raleway',sans-serif", fontWeight: 600, fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.22em', color: '#A67C52' }
@@ -20,7 +19,7 @@ export default function Financement() {
   return (
     <>
       {/* Hero */}
-      <section style={{ position: 'relative', backgroundImage: "url('/images/IMG_0617.png')", backgroundSize: 'cover', backgroundPosition: 'center', padding: '120px 6vw 80px' }}>
+      <section style={{ position: 'relative', backgroundImage: "url('/images/IMG_0617.webp')", backgroundSize: 'cover', backgroundPosition: 'center', padding: '120px 6vw 80px' }}>
         <div style={{ position: 'absolute', inset: 0, background: heroOverlay }} />
         <div style={{ position: 'relative', zIndex: 1 }}>
           <div style={eye}><span style={eyeLine} /><span style={eyeText}>FINANCEMENT</span></div>

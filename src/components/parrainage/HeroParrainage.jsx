@@ -9,7 +9,7 @@ export default function HeroParrainage({ onScrollForm }) {
   return (
     <section style={{
       background: 'var(--navy-deep)',
-      backgroundImage: 'url(/images/IMG_0625.png)',
+      backgroundImage: 'url(/images/IMG_0625.webp)',
       backgroundSize: 'cover', backgroundPosition: 'center',
       position: 'relative', overflow: 'hidden',
       padding: 'clamp(80px, 12vw, 120px) clamp(20px, 4vw, 40px) 60px'

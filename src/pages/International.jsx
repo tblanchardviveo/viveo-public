@@ -25,7 +25,7 @@ export default function International() {
       <LanguageSwitcher />
 
       {/* Hero */}
-      <section style={{ position: 'relative', backgroundImage: "url('/images/IMG_0498.png')", backgroundSize: 'cover', backgroundPosition: 'center', padding: '120px 6vw 80px' }}>
+      <section style={{ position: 'relative', backgroundImage: "url('/images/IMG_0498.webp')", backgroundSize: 'cover', backgroundPosition: 'center', padding: '120px 6vw 80px' }}>
         <div style={{ position: 'absolute', inset: 0, background: heroOverlay }} />
         <div style={{ position: 'relative', zIndex: 1 }}>
           <div style={eye}><span style={eyeLine} /><span style={eyeText}>{t('eye_international')}</span></div>
