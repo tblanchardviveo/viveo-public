@@ -27,7 +27,7 @@ function calcQuotite(zone, foyer, revenus) {
 
 function fmt(n) { return n.toLocaleString('fr-FR') + ' €' }
 
-const BASE = 'https://viveo-patrimoine.fr'
+const BASE = 'https://www.viveo-patrimoine.fr'
 
 export default function WidgetPtz() {
   const [params] = useSearchParams()

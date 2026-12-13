@@ -49,6 +49,7 @@ const WidgetPtz = lazy(() => import('./pages/WidgetPtz'))
 const Souscrire = lazy(() => import('./pages/Souscrire'))
 const Bienvenue = lazy(() => import('./pages/Bienvenue'))
 const FicheProgrammeNeufs = lazy(() => import('./pages/FicheProgrammeNeufs'))
+const NotFound = lazy(() => import('./pages/NotFound'))
 
 function RedirectPNId() { const { id } = useParams(); return <Navigate to={`/programmes/${id}`} replace /> }
 
@@ -113,6 +114,7 @@ function AppContent() {
             <Route path="/bienvenue" element={<Bienvenue />} />
             <Route path="/programmes-neufs" element={<Navigate to="/programmes" replace />} />
             <Route path="/programmes-neufs/:id" element={<RedirectPNId />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </main>

@@ -41,3 +41,17 @@ test('noindex par en-tête sur souscrire, bienvenue, widgets, fiches et prototyp
   for (const src of ['/souscrire', '/bienvenue', '/widget/:path*', '/programmes/:id']) assert.ok(noindex.includes(src), src)
   assert.ok(noindex.some(s => s.includes('homepage-preview') && s.includes('-viveo')), 'prototypes')
 })
+
+test('aucune page indexable ne reçoit un en-tête noindex (ex. /approche-viveo)', async () => {
+  const { ROUTES } = await import('../src/seo/routes.js')
+  const { pathToRegexp } = await import('path-to-regexp')
+  const noindex = v.headers.filter(h => h.headers.some(x => /noindex/.test(x.value))).map(h => pathToRegexp(h.source))
+  const hit = ROUTES.filter(r => r.index && !r.path.includes(':')).filter(r => noindex.some(re => re.test(r.path))).map(r => r.path)
+  assert.deepEqual(hit, [])
+})
+
+test('les prototypes sont bien exclus', async () => {
+  const { pathToRegexp } = await import('path-to-regexp')
+  const res = v.headers.filter(h => h.headers.some(x => /noindex/.test(x.value))).map(h => pathToRegexp(h.source))
+  for (const p of ['/lmnp-viveo', '/lmnp-viveo.html', '/homepage-preview.html', '/simulateur-fiscal-viveo']) assert.ok(res.some(re => re.test(p)), p)
+})

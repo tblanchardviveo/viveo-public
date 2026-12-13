@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
-const BASE = 'https://viveo-patrimoine.fr'
+const BASE = 'https://www.viveo-patrimoine.fr'
 const SYSTEM = `Tu es un assistant patrimonial expert. Réponds en français, de façon concise (2-3 phrases max), professionnelle et bienveillante. Tu aides les prospects à comprendre leurs besoins en investissement immobilier.`
 
 export default function WidgetChatbot() {

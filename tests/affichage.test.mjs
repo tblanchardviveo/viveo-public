@@ -46,3 +46,12 @@ test('bloc de chiffres de « Notre approche » masqué (décision A), composant 
 test('nombre de lots et code postal séparés dans le texte de la carte', () => {
   assert.match(code('src/components/home-v3/ProgrammesV3.jsx'), /<\/span>\}\{' '\}\s*\{prog\.code_postal/)
 })
+
+test('tableau des lots : étiquettes fiscales filtrées', () => {
+  assert.match(code('src/components/programmes-neufs/fiche/TableauLotsFiche.jsx'), /filtrerFiscalites\(/)
+})
+
+test('adresse inconnue : route « Page introuvable » dans l\'application', () => {
+  assert.match(code('src/App.jsx'), /<Route path="\*" element=\{<NotFound \/>\} \/>/)
+  assert.match(code('src/pages/NotFound.jsx'), /Page introuvable/)
+})

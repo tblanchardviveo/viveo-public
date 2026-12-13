@@ -29,7 +29,7 @@
   bubble.onmouseout  = () => { bubble.style.transform = 'scale(1)'; };
 
   const iframe = document.createElement('iframe');
-  const baseUrl = 'https://viveo-patrimoine.fr';
+  const baseUrl = 'https://www.viveo-patrimoine.fr';
   iframe.src = `${baseUrl}/widget/contact?cabinet=${cabinetId}&color=${encodeURIComponent(primaryColor)}`;
   iframe.style.cssText = `
     width: 340px; height: 420px; border: none; border-radius: 16px;

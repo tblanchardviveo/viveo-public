@@ -39,3 +39,12 @@ test('App, Header et Footer font 150 lignes au plus', () => {
   for (const f of ['src/App.jsx', 'src/components/layout/Header.jsx', 'src/components/layout/Footer.jsx'])
     assert.ok(code(f).split('\n').length <= 150, f)
 })
+
+test('widgets, scripts publics et API pointent vers le domaine www', () => {
+  const extra = [
+    ...readdirSync(join(root, 'public/widgets')).map(f => join('public/widgets', f)),
+    ...readdirSync(join(root, 'api')).map(f => join('api', f)),
+  ]
+  for (const f of extra) assert.ok(!/https:\/\/viveo-patrimoine\.fr/.test(code(f)), f)
+  for (const f of src) assert.ok(!/https:\/\/viveo-patrimoine\.fr['"`/]/.test(code(f)), f)
+})

@@ -34,7 +34,7 @@
   relative.style.cssText = 'position: relative; width: 100%; max-width: 520px; height: 85vh;';
 
   const iframe = document.createElement('iframe');
-  const baseUrl = 'https://viveo-patrimoine.fr';
+  const baseUrl = 'https://www.viveo-patrimoine.fr';
   iframe.src = `${baseUrl}/widget/ptz?cabinet=${cabinetId}&color=${encodeURIComponent(primaryColor)}`;
   iframe.style.cssText = 'width: 100%; height: 100%; border: none; border-radius: 16px; background: white;';
 
