@@ -7,6 +7,7 @@ import { ROUTES } from '../src/seo/routes.js'
 import { metaFor } from '../src/seo/meta.js'
 import { SITE_URL, SITE_NAME } from '../src/seo/site.js'
 import { jsonLd } from '../src/seo/jsonld.js'
+import { loadArticles } from './blog-source.mjs'
 
 const DIST = new URL('../dist/', import.meta.url)
 const template = readFileSync(new URL('index.html', DIST), 'utf8')
@@ -32,7 +33,7 @@ function render(m, drop = null) {
   let head = headFor(m)
   if (drop) head = head.split('\n    ').filter(l => !drop.test(l)).join('\n    ')
   const noscript = `<noscript><h1>${esc(shortTitle(m.title))}</h1><p>${esc(m.description)}</p></noscript>`
-  return template.replace('<!--seo-->', head).replace('<!--noscript-->', noscript)
+  return template.replace('<!--seo-->', () => head).replace('<!--noscript-->', () => noscript)
 }
 
 function write(file, content) {
@@ -45,24 +46,10 @@ const fileFor = p => (p === '/' ? 'index.html' : p.slice(1) + '.html')
 const pages = ROUTES.filter(r => !r.path.includes(':')).map(r => ({ path: r.path, meta: metaFor(r.path), sitemap: r.sitemap }))
 
 // Articles du blog (si les clés Supabase sont disponibles au moment de la construction).
-const env = loadEnv('production', process.cwd(), 'VITE_')
-if (env.VITE_SUPABASE_URL && env.VITE_SUPABASE_ANON_KEY) {
-  try {
-    const url = `${env.VITE_SUPABASE_URL}/rest/v1/articles?select=slug,titre,meta_title,meta_description&publie=eq.true`
-    const res = await fetch(url, { headers: { apikey: env.VITE_SUPABASE_ANON_KEY, Authorization: `Bearer ${env.VITE_SUPABASE_ANON_KEY}` } })
-    if (!res.ok) throw new Error(`HTTP ${res.status}`)
-    for (const a of await res.json()) {
-      if (!a.slug) continue
-      const path = `/blog/${a.slug}`
-      const meta = metaFor(path, { title: `${a.meta_title || a.titre} | VIVEO Patrimoine`, description: a.meta_description || undefined })
-      pages.push({ path, meta, sitemap: true })
-    }
-  } catch (e) {
-    console.warn(`⚠ prerender : articles du blog non chargés (${e.message}). Ils restent servis par l'application.`)
-  }
-} else {
-  console.warn('⚠ prerender : pas de clés Supabase (.env absent), articles du blog non pré-rendus.')
-}
+const env = { ...process.env, ...loadEnv('production', process.cwd(), ['VITE_', 'SUPABASE_']) }
+const blog = await loadArticles(env)
+pages.push(...blog.pages)
+console.log(`${blog.pages.length ? '✓' : '⚠'} prerender : ${blog.note}`)
 
 // Les pages SEO d'abord, puis l'accueil (dist/index.html sert de modèle et est réécrit en dernier).
 for (const p of pages) write(fileFor(p.path), render(p.meta))
@@ -71,7 +58,7 @@ write('404.html', render(metaFor('/__404__'), /canonical|og:url/))
 
 const today = new Date().toISOString().slice(0, 10)
 const urls = pages.filter(p => p.sitemap).map(p => `  <url><loc>${p.meta.canonical}</loc><lastmod>${today}</lastmod></url>`)
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`)
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<!-- ${esc(blog.note)} -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`)
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`)
 
 console.log(`✓ prerender : ${pages.length} pages, sitemap ${urls.length} URL, 404.html, _shell.html`)

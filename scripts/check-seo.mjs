@@ -80,3 +80,7 @@ test('image de partage JPEG 1200×630 et favicons présents', () => {
 test('Google Analytics absent du HTML (chargé seulement après consentement)', () => {
   for (const r of STATIC) assert.ok(!read(fileFor(r.path)).includes('googletagmanager.com'), r.path)
 })
+
+test('sitemap.xml indique le nombre d\'articles chargés ou la raison de l\'échec', () => {
+  assert.match(read('sitemap.xml'), /<!-- (\d+ article\(s\)|articles non chargés : )[^>]*-->/)
+})
