@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { supabase } from '../supabase'
 import FiltresProgrammes from '../components/programmes/FiltresProgrammes'
 import CartePNeufs from '../components/programmes-neufs/CartePNeufs'
+import { filtrerFiscalites } from '../lib/fiscalites'
 
 const INIT = { ville:'', region:'', promoteur:'', pieces:'', prixMin:'', prixMax:'', zone:'', fiscas:[] }
 const S = {
@@ -35,7 +36,7 @@ export default function Programmes() {
       const enriched = (progs||[]).map(p => {
         const pl = byProg[p.id] || []
         const prices = pl.filter(l=>l.famille!=='ANNEXE').map(l=>l.prix_ht_immobilier).filter(Boolean)
-        const fiscas = [...new Set(pl.flatMap(l=>l.fiscalites||[]).filter(f=>!f.includes('NON DEFINIE')))]
+        const fiscas = filtrerFiscalites(pl.flatMap(l=>l.fiscalites||[]))
         return { ...p, prixMin: prices.length ? Math.min(...prices) : null, fiscalites: fiscas }
       })
       setProgrammes(enriched)

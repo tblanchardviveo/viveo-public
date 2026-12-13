@@ -64,7 +64,7 @@ export default function ProgrammesV3() {
               <div style={{ padding: '28px 28px 32px' }}>
                 <h3 style={{ fontFamily: "'Playfair Display',Georgia,serif", fontSize: 24, color: '#111C33', margin: '0 0 12px', fontWeight: 400 }}>{prog.libelle}</h3>
                 <div style={{ display: 'flex', gap: 24, borderTop: '1px solid rgba(17,28,51,0.06)', paddingTop: 16 }}>
-                  {prog.nb_lots_libres > 0 && <span style={{ fontFamily: "'Raleway',sans-serif", fontWeight: 600, fontSize: 15, color: '#2D7D52' }}>{prog.nb_lots_libres} lot{prog.nb_lots_libres > 1 ? 's' : ''} disponible{prog.nb_lots_libres > 1 ? 's' : ''}</span>}
+                  {prog.nb_lots_libres > 0 && <span style={{ fontFamily: "'Raleway',sans-serif", fontWeight: 600, fontSize: 15, color: '#2D7D52' }}>{prog.nb_lots_libres} lot{prog.nb_lots_libres > 1 ? 's' : ''} disponible{prog.nb_lots_libres > 1 ? 's' : ''}</span>}{' '}
                   {prog.code_postal && <span style={{ fontFamily: "'Raleway',sans-serif", fontWeight: 300, fontSize: 13, color: '#999' }}>{prog.code_postal}</span>}
                 </div>
                 <Link to={`/programmes/${prog.id}`} style={{ display: 'inline-block', marginTop: 16, fontFamily: "'Raleway',sans-serif", fontWeight: 600, fontSize: 13, color: '#111C33', textTransform: 'uppercase', textDecoration: 'none' }}>{"Découvrir →"}</Link>

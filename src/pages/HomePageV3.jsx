@@ -23,7 +23,7 @@ export default function HomePageV3() {
               <section style={{ padding: '60px 20px', background: '#f8f6f3', textAlign: 'center' }}>
           <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 28, color: '#1a1a2e', marginBottom: 12 }}>Votre espace client</h2>
           <p style={{ color: '#555', maxWidth: 520, margin: '0 auto 24px', fontSize: 15 }}>Suivez vos investissements, consultez vos documents et pilotez votre patrimoine en toute autonomie.</p>
-          <Link to="/demo-espace-client" style={{ display: 'inline-block', background: 'linear-gradient(135deg,#A67C52,#C4976A)', color: '#fff', padding: '12px 28px', borderRadius: 4, fontWeight: 600, fontSize: 14, textDecoration: 'none' }}>Decouvrir la demo</Link>
+          <Link to="/demo-espace-client" style={{ display: 'inline-block', background: 'linear-gradient(135deg,#A67C52,#C4976A)', color: '#fff', padding: '12px 28px', borderRadius: 4, fontWeight: 600, fontSize: 14, textDecoration: 'none' }}>Découvrir la démo</Link>
         </section>
       <CtaV3 />
     </>

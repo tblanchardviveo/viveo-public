@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 function useCounter(end, duration, start) {
-  const [val, setVal] = useState(0)
+  // Valeur finale affichée d'emblée (robots, aperçus) ; animation de 0 à la valeur à l'apparition.
+  const [val, setVal] = useState(end)
   useEffect(() => {
     if (!start) return
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
     let startTime = null
     const step = (ts) => {
       if (!startTime) startTime = ts

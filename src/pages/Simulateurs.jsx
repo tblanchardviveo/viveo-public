@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 
 const SIMS = [
   { icon: '🏠', titre: 'Simulateur PTZ 2026', desc: 'Calculez votre éligibilité et montant PTZ selon zone, revenus et foyer.', route: '/simulateur-ptz' },
@@ -10,7 +10,6 @@ const SIMS = [
 ]
 
 function Card({ sim, isMobile }) {
-  const navigate = useNavigate()
   const [hovered, setHovered] = useState(false)
   return (
     <div
@@ -27,9 +26,10 @@ function Card({ sim, isMobile }) {
       <span style={{ fontSize: 36 }}>{sim.icon}</span>
       <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 20, fontWeight: 600, color: '#111C33', margin: 0 }}>{sim.titre}</h2>
       <p style={{ fontFamily: "'Raleway', sans-serif", fontSize: 14, color: '#6B7280', lineHeight: 1.6, margin: 0, flex: 1 }}>{sim.desc}</p>
-      <button
-        onClick={() => navigate(sim.route)}
+      <Link
+        to={sim.route}
         style={{
+          display: 'inline-block', textDecoration: 'none',
           marginTop: 8, alignSelf: 'flex-start',
           background: 'linear-gradient(135deg, #A67C52 0%, #C4976A 100%)',
           color: '#fff', border: 'none', borderRadius: 4,
@@ -42,13 +42,12 @@ function Card({ sim, isMobile }) {
         onMouseLeave={e => e.currentTarget.style.opacity = '1'}
       >
         Accéder →
-      </button>
+      </Link>
     </div>
   )
 }
 
 export default function Simulateurs() {
-  const navigate = useNavigate()
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768)
   useEffect(() => {
     const onResize = () => setIsMobile(window.innerWidth < 768)
@@ -82,9 +81,10 @@ export default function Simulateurs() {
         <p style={{ fontFamily: "'Raleway', sans-serif", fontSize: 15, color: 'rgba(255,255,255,0.6)', margin: '0 0 36px', maxWidth: 560, marginLeft: 'auto', marginRight: 'auto', lineHeight: 1.7 }}>
           Nos simulateurs donnent des estimations indicatives. Un CGP VIVEO analyse votre situation réelle gratuitement.
         </p>
-        <button
-          onClick={() => navigate('/rdv-decouverte')}
+        <Link
+          to="/rdv-decouverte"
           style={{
+            display: 'inline-block', textDecoration: 'none',
             background: 'linear-gradient(135deg, #A67C52 0%, #C4976A 100%)',
             color: '#fff', border: 'none', borderRadius: 4,
             padding: '14px 32px', fontFamily: "'Raleway', sans-serif",
@@ -96,7 +96,7 @@ export default function Simulateurs() {
           onMouseLeave={e => e.currentTarget.style.opacity = '1'}
         >
           Prendre RDV Découverte →
-        </button>
+        </Link>
       </div>
     </div>
   )
