@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Link, useLocation, Navigate, useParams } 
 import ScrollToTop from './components/ScrollToTop'
 import ChatbotWidget from './components/ChatbotWidget'
 import FloatingDiagnostic from './components/FloatingDiagnostic'
+import { useSeo } from './seo/useSeo'
 
 const Programmes = lazy(() => import('./pages/Programmes'))
 const Parrainage = lazy(() => import('./pages/Parrainage'))
@@ -135,6 +136,7 @@ function Footer() {
 
 function AppContent() {
   const { pathname } = useLocation()
+  useSeo(pathname)
   const isWidget = pathname.startsWith('/widget/') || pathname === '/souscrire' || pathname === '/bienvenue'
   const fallback = isWidget
     ? <div />

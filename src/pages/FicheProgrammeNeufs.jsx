@@ -8,6 +8,7 @@ import TableauLotsFiche from '../components/programmes-neufs/fiche/TableauLotsFi
 import AnalyseFiscale from '../components/programmes-neufs/fiche/AnalyseFiscale'
 import LocalisationFiche from '../components/programmes-neufs/fiche/LocalisationFiche'
 import CtaFiche from '../components/programmes-neufs/fiche/CtaFiche'
+import { usePageMeta } from '../seo/useSeo'
 
 const S = {
   page: { minHeight:'100vh', background:'#F7F5F1' },
@@ -55,6 +56,10 @@ export default function FicheProgrammeNeufs() {
       })
   }, [id])
 
+  usePageMeta(prog ? {
+    title: `${prog.libelle} à ${prog.ville} | VIVEO Patrimoine`,
+    description: `Programme immobilier neuf ${prog.libelle} à ${prog.ville} (${prog.code_postal}) : lots disponibles, livraison et localisation.`,
+  } : null)
   if (loading) return <div style={S.load}>Chargement...</div>
   if (error)   return <div style={S.err}>{error}</div>
 
