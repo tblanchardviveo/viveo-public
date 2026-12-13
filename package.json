@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "test": "node --test tests/"
+    "test": "node --test tests/",
+    "check:seo": "node --test scripts/check-seo.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.4",
