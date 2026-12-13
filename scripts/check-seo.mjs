@@ -84,3 +84,12 @@ test('Google Analytics absent du HTML (chargé seulement après consentement)', 
 test('sitemap.xml indique le nombre d\'articles chargés ou la raison de l\'échec', () => {
   assert.match(read('sitemap.xml'), /<!-- (\d+ article\(s\)|articles non chargés : )[^>]*-->/)
 })
+
+test('favicon.ico : fichier ICO valide avec 16, 32 et 48 px, déclaré dans la page', () => {
+  const ico = readFileSync(new URL('favicon.ico', DIST))
+  assert.deepEqual([...ico.subarray(0, 4)], [0, 0, 1, 0])
+  const n = ico.readUInt16LE(4)
+  const sizes = Array.from({ length: n }, (_, i) => ico[6 + i * 16] || 256).sort((a, b) => a - b)
+  assert.deepEqual(sizes, [16, 32, 48])
+  assert.match(read('index.html'), /<link rel="icon" href="\/favicon\.ico" sizes="any"/)
+})

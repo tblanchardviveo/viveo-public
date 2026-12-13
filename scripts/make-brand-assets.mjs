@@ -24,4 +24,15 @@ await sharp(Buffer.from(og)).jpeg({ quality: 88 }).toFile(out('og-image.jpg'))
 writeFileSync(out('favicon.svg'), icon)
 await sharp(Buffer.from(icon)).resize(32, 32).png().toFile(out('favicon-32.png'))
 await sharp(Buffer.from(icon)).resize(180, 180).png().toFile(out('apple-touch-icon.png'))
-console.log('✓ og-image.jpg, favicon.svg, favicon-32.png, apple-touch-icon.png')
+// favicon.ico : conteneur ICO avec images PNG 16, 32 et 48 px (format accepté par tous les navigateurs actuels).
+const pngs = await Promise.all([16, 32, 48].map(s => sharp(Buffer.from(icon)).resize(s, s).png().toBuffer().then(buf => ({ s, buf }))))
+const header = Buffer.alloc(6); header.writeUInt16LE(0, 0); header.writeUInt16LE(1, 2); header.writeUInt16LE(pngs.length, 4)
+let offset = 6 + 16 * pngs.length
+const entries = pngs.map(({ s, buf }) => {
+  const e = Buffer.alloc(16)
+  e[0] = s; e[1] = s; e.writeUInt16LE(1, 4); e.writeUInt16LE(32, 6); e.writeUInt32LE(buf.length, 8); e.writeUInt32LE(offset, 12)
+  offset += buf.length
+  return e
+})
+writeFileSync(out('favicon.ico'), Buffer.concat([header, ...entries, ...pngs.map(p => p.buf)]))
+console.log('✓ og-image.jpg, favicon.svg, favicon-32.png, apple-touch-icon.png, favicon.ico')
