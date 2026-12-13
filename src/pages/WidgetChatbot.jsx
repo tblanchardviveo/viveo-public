@@ -2,7 +2,6 @@ import { useState, useEffect, useRef } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
 const BASE = 'https://www.viveo-patrimoine.fr'
-const SYSTEM = `Tu es un assistant patrimonial expert. Réponds en français, de façon concise (2-3 phrases max), professionnelle et bienveillante. Tu aides les prospects à comprendre leurs besoins en investissement immobilier.`
 
 export default function WidgetChatbot() {
   const [params] = useSearchParams()
@@ -27,10 +26,10 @@ export default function WidgetChatbot() {
     try {
       const r = await fetch(`${BASE}/api/chat`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ system: SYSTEM, messages: newMsgs })
+        body: JSON.stringify({ profil: 'widget', messages: newMsgs })
       })
       const data = await r.json()
-      setMsgs(m => [...m, { role: 'assistant', content: data.content?.[0]?.text || 'Je n\'ai pas pu répondre.' }])
+      setMsgs(m => [...m, { role: 'assistant', content: data.texte || 'Je n\'ai pas pu répondre.' }])
     } catch {
       setMsgs(m => [...m, { role: 'assistant', content: 'Une erreur est survenue.' }])
     }
@@ -76,7 +75,7 @@ export default function WidgetChatbot() {
       </div>
 
       <div style={{ padding: '10px 12px', borderTop: '1px solid #EDE9E3', display: 'flex', gap: 8, flexShrink: 0 }}>
-        <input value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => e.key === 'Enter' && send()}
+        <input maxLength={1000} value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => e.key === 'Enter' && send()}
           placeholder="Votre question…"
           style={{ flex: 1, padding: '9px 12px', borderRadius: 8, border: '1px solid #EDE9E3', fontSize: 13, outline: 'none' }} />
         <button onClick={send} disabled={loading}

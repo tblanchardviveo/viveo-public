@@ -40,7 +40,7 @@ test('la consigne est construite côté serveur à partir des seules données va
 
 test('POST valide : appel Anthropic avec la clé serveur, réponse { texte } sans la clé', async () => {
   const res = fakeRes()
-  await handler({ method: 'POST', body: PROG }, res)
+  await handler({ method: 'POST', headers: { origin: 'https://www.viveo-patrimoine.fr' }, body: PROG }, res)
   assert.equal(res.statusCode, 200)
   assert.deepEqual(res.body, { texte: 'Analyse.' })
   assert.equal(calls.length, 1)
@@ -53,15 +53,15 @@ test('POST valide : appel Anthropic avec la clé serveur, réponse { texte } san
 
 test('méthode autre que POST : 405 ; données invalides : 400 ; sans clé : 503 ; jamais d\'appel Anthropic', async () => {
   let res = fakeRes(); await handler({ method: 'GET' }, res); assert.equal(res.statusCode, 405)
-  res = fakeRes(); await handler({ method: 'POST', body: { libelle: 'x' } }, res); assert.equal(res.statusCode, 400)
+  res = fakeRes(); await handler({ method: 'POST', headers: { origin: 'https://www.viveo-patrimoine.fr' }, body: { libelle: 'x' } }, res); assert.equal(res.statusCode, 400)
   delete process.env.ANTHROPIC_API_KEY
-  res = fakeRes(); await handler({ method: 'POST', body: PROG }, res); assert.equal(res.statusCode, 503)
+  res = fakeRes(); await handler({ method: 'POST', headers: { origin: 'https://www.viveo-patrimoine.fr' }, body: PROG }, res); assert.equal(res.statusCode, 503)
   assert.equal(calls.length, 0)
 })
 
 test('erreur Anthropic : 502 sans détail transmis au navigateur', async () => {
   globalThis.fetch = async () => ({ ok: false, status: 401, json: async () => ({ error: { message: 'invalid x-api-key' } }) })
-  const res = fakeRes(); await handler({ method: 'POST', body: PROG }, res)
+  const res = fakeRes(); await handler({ method: 'POST', headers: { origin: 'https://www.viveo-patrimoine.fr' }, body: PROG }, res)
   assert.equal(res.statusCode, 502)
   assert.doesNotMatch(JSON.stringify(res.body), /x-api-key/)
 })

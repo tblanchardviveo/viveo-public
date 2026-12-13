@@ -2,9 +2,10 @@
 // Analyse fiscale d'une fiche programme. La clé Anthropic reste côté serveur (ANTHROPIC_API_KEY).
 // Le navigateur n'envoie que les données du programme ; la consigne est construite ici.
 import { validerProgramme, consigneAnalyse } from '../src/lib/analyseFiscale.js'
+import { protegerRequete } from '../src/lib/apiSecurite.js'
 
 export default async function handler(req, res) {
-  if (req.method !== 'POST') return res.status(405).json({ error: 'Méthode non autorisée' })
+  if (!protegerRequete(req, res)) return
 
   const prog = validerProgramme(req.body)
   if (!prog) return res.status(400).json({ error: 'Données du programme invalides' })
