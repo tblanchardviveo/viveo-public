@@ -76,3 +76,7 @@ test('image de partage JPEG 1200×630 et favicons présents', () => {
   assert.match(home, /<link rel="icon" href="\/favicon\.svg" type="image\/svg\+xml"/)
   assert.match(home, /<link rel="apple-touch-icon" href="\/apple-touch-icon\.png"/)
 })
+
+test('Google Analytics absent du HTML (chargé seulement après consentement)', () => {
+  for (const r of STATIC) assert.ok(!read(fileFor(r.path)).includes('googletagmanager.com'), r.path)
+})

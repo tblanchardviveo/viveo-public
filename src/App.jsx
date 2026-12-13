@@ -6,6 +6,7 @@ import FloatingDiagnostic from './components/FloatingDiagnostic'
 import { useSeo } from './seo/useSeo'
 import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
+import ConsentBanner from './consent/ConsentBanner'
 
 const Programmes = lazy(() => import('./pages/Programmes'))
 const Parrainage = lazy(() => import('./pages/Parrainage'))
@@ -118,6 +119,7 @@ function AppContent() {
       {!isWidget && <Footer />}
       {!isWidget && <FloatingDiagnostic />}
       {!isWidget && <ChatbotWidget />}
+      {!isWidget && <ConsentBanner />}
     </>
   )
 }

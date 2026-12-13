@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { openConsent } from '../../consent/consent'
 
 export default function Footer() {
   const fl = { fontFamily: "'Raleway', sans-serif", fontSize: 13, color: 'rgba(255,255,255,0.45)', textDecoration: 'none', display: 'block', marginBottom: 6, transition: 'color 0.2s' }
@@ -29,6 +30,7 @@ export default function Footer() {
         <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.25)', fontFamily: "'Raleway', sans-serif" }}>{"© 2026 VIVEO Patrimoine"}</span>
         <Link to="/mentions-legales" style={{ fontSize: 11, color: 'rgba(255,255,255,0.25)', fontFamily: "'Raleway', sans-serif", textDecoration: 'none' }}>Mentions légales</Link>
         <Link to="/politique-de-confidentialite" style={{ fontSize: 11, color: 'rgba(255,255,255,0.25)', fontFamily: "'Raleway', sans-serif", textDecoration: 'none' }}>{"Politique de confidentialité"}</Link>
+        <button type="button" onClick={openConsent} style={{ fontSize: 11, color: 'rgba(255,255,255,0.25)', fontFamily: "'Raleway', sans-serif", background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}>Gérer les cookies</button>
 
       </div>
     </footer>
